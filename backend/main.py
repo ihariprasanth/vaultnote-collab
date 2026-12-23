@@ -301,8 +301,8 @@ def note_revisions(note_id: int, _user: dict = Depends(current_user)) -> dict:
     return {"revisions": revs, "latest_diff": "\n".join(diff_lines)}
 
 
-@app.delete("/notes/{note_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
-def delete_note(note_id: int, user: dict = Depends(require_role("admin"))) -> None:
+@app.delete("/notes/{note_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response, response_model=None)
+def delete_note(note_id: int, user: dict = Depends(require_role("admin"))):
     with db_conn() as conn:
         cur = conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
         if cur.rowcount == 0:
