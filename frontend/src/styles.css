@@ -1,0 +1,135 @@
+/* VaultNote Collab — Calm Nord Snow Storm Wiki Theme (nordtheme.com palette) */
+:root {
+  --nord0: #2e3440;
+  --nord1: #3b4252;
+  --nord3: #4c566a;
+  --nord4: #d8dee9;
+  --nord5: #e5e9f0;
+  --nord6: #eceff4;
+  --nord8: #88c0d0;
+  --nord10: #5e81ac;
+  --nord11: #bf616a;
+  --nord14: #a3be8c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--nord6);
+  color: var(--nord0);
+  min-height: 100vh;
+}
+
+.auth-shell {
+  max-width: 420px;
+  margin: 72px auto;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--nord4);
+  border-top: 4px solid var(--nord10);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(46, 52, 64, 0.08);
+}
+
+.workspace {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+}
+
+.ws-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--nord4);
+  margin-bottom: 18px;
+}
+
+.ws-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .ws-grid { grid-template-columns: 1fr; }
+}
+
+.sidebar, .editor-card {
+  background: #ffffff;
+  border: 1px solid var(--nord4);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+input, textarea, select {
+  font: inherit;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--nord4);
+  border-radius: 7px;
+  background: var(--nord6);
+  color: var(--nord0);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--nord8);
+  background: #ffffff;
+}
+
+button {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--nord4);
+  background: var(--nord5);
+  color: var(--nord0);
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--nord10);
+  border-color: var(--nord10);
+  color: #ffffff;
+}
+
+button.note-item {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--nord5);
+  margin-top: 6px;
+}
+
+button.note-item:hover {
+  border-color: var(--nord10);
+  background: var(--nord6);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.diff-box {
+  margin-top: 14px;
+  background: var(--nord0);
+  color: var(--nord6);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.82rem;
+  overflow-x: auto;
+  border-left: 4px solid var(--nord14);
+}
+
+.err {
+  color: var(--nord11);
+  font-size: 0.86rem;
+  font-weight: 600;
+}

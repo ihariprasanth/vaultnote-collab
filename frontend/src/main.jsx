@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import './styles.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
 
@@ -76,9 +77,9 @@ function App() {
 
   if (!token) {
     return (
-      <main style={{ maxWidth: 420, margin: '60px auto', fontFamily: 'system-ui', padding: 20 }}>
-        <h1>VaultNote Collab</h1>
-        <p style={{ color: '#64748b' }}>RBAC Team Knowledge Base with Revision Diffs &amp; FTS5 Search</p>
+      <main className="auth-shell">
+        <h1 style={{ margin: '0 0 6px' }}>VaultNote Collab</h1>
+        <p style={{ color: '#4c566a', margin: '0 0 18px', fontSize: '0.9rem' }}>RBAC Team Knowledge Base · Revision Diffs · SQLite FTS5</p>
         <form onSubmit={submitAuth} style={{ display: 'grid', gap: 10 }}>
           <input placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} required />
           <input type="password" placeholder="Password (min 8 chars)" value={password} onChange={(e) => setPassword(e.target.value)} required />
@@ -89,10 +90,10 @@ function App() {
               <option value="admin">Admin</option>
             </select>
           )}
-          {error && <div style={{ color: '#dc2626' }}>{error}</div>}
-          <button type="submit">{authMode === 'login' ? 'Sign In' : 'Create Account'}</button>
+          {error && <div className="err">{error}</div>}
+          <button type="submit" className="primary">{authMode === 'login' ? 'Sign In' : 'Create Account'}</button>
         </form>
-        <button type="button" style={{ marginTop: 10 }} onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}>
+        <button type="button" style={{ width: '100%', marginTop: 10 }} onClick={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}>
           {authMode === 'login' ? 'Need an account? Register' : 'Have an account? Sign In'}
         </button>
       </main>
@@ -100,40 +101,36 @@ function App() {
   }
 
   return (
-    <main style={{ maxWidth: 1020, margin: '20px auto', fontFamily: 'system-ui', padding: 16 }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <main className="workspace">
+      <header className="ws-header">
         <div>
-          <h1 style={{ margin: 0 }}>VaultNote Collab</h1>
-          <small>Signed in as <strong>{user?.username}</strong> ({user?.role})</small>
+          <h1 style={{ margin: 0, fontSize: '1.5rem' }}>VaultNote Collab</h1>
+          <small style={{ color: '#4c566a' }}>Signed in as <strong>{user?.username}</strong> ({user?.role})</small>
         </div>
         <button type="button" onClick={logout}>Sign Out</button>
       </header>
-      <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: 16, marginTop: 16 }}>
-        <aside>
-          <input placeholder="Full-text search..." value={query} onChange={(e) => { setQuery(e.target.value); loadNotes(e.target.value); }} style={{ width: '100%', marginBottom: 8 }} />
-          <button type="button" onClick={() => { setSelected(null); setTitle(''); setContent(''); setDiff(''); }}>+ New Note</button>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+      <div className="ws-grid">
+        <aside className="sidebar">
+          <input placeholder="Full-text search..." value={query} onChange={(e) => { setQuery(e.target.value); loadNotes(e.target.value); }} style={{ marginBottom: 10 }} />
+          <button type="button" className="primary" style={{ width: '100%' }} onClick={() => { setSelected(null); setTitle(''); setContent(''); setDiff(''); }}>+ New Note</button>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0' }}>
             {notes.map((n) => (
-              <li key={n.id} style={{ marginTop: 6 }}>
-                <button type="button" style={{ width: '100%', textAlign: 'left' }} onClick={() => openNote(n)}>
-                  <strong>{n.title}</strong><br /><small>v{n.version} by {n.updated_by}</small>
+              <li key={n.id}>
+                <button type="button" className="note-item" onClick={() => openNote(n)}>
+                  <strong>{n.title}</strong><br /><small style={{ color: '#4c566a' }}>v{n.version} · {n.updated_by}</small>
                 </button>
               </li>
             ))}
           </ul>
         </aside>
-        <section>
-          <form onSubmit={saveNote} style={{ display: 'grid', gap: 8 }}>
+        <section className="editor-card">
+          <form onSubmit={saveNote} style={{ display: 'grid', gap: 10 }}>
             <input placeholder="Note title" value={title} onChange={(e) => setTitle(e.target.value)} required />
-            <textarea rows={10} placeholder="Write Markdown runbook or note..." value={content} onChange={(e) => setContent(e.target.value)} required />
-            {error && <div style={{ color: '#dc2626' }}>{error}</div>}
-            <button type="submit" disabled={user?.role === 'viewer'}>{selected ? 'Save Revision' : 'Create Note'}</button>
+            <textarea rows={11} placeholder="Write Markdown runbook or note..." value={content} onChange={(e) => setContent(e.target.value)} required />
+            {error && <div className="err">{error}</div>}
+            <button type="submit" className="primary" disabled={user?.role === 'viewer'}>{selected ? 'Save Revision' : 'Create Note'}</button>
           </form>
-          {diff && (
-            <pre style={{ marginTop: 12, background: '#0f172a', color: '#e2e8f0', padding: 12, borderRadius: 8, overflowX: 'auto' }}>
-              {diff}
-            </pre>
-          )}
+          {diff && <pre className="diff-box">{diff}</pre>}
         </section>
       </div>
     </main>
