@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterator, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
@@ -301,7 +301,7 @@ def note_revisions(note_id: int, _user: dict = Depends(current_user)) -> dict:
     return {"revisions": revs, "latest_diff": "\n".join(diff_lines)}
 
 
-@app.delete("/notes/{note_id}", status_code=status.HTTP_204_NO_CONTENT)
+@app.delete("/notes/{note_id}", status_code=status.HTTP_204_NO_CONTENT, response_class=Response)
 def delete_note(note_id: int, user: dict = Depends(require_role("admin"))) -> None:
     with db_conn() as conn:
         cur = conn.execute("DELETE FROM notes WHERE id = ?", (note_id,))
