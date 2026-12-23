@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r backend/requirements.txt
-      - run: pytest backend/tests -v
+      - run: python -m pytest backend/tests -v
 
   frontend-build:
     runs-on: ubuntu-latest
